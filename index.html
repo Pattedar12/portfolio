@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manik Mane | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F3; --surface:#FFFFFF; --ink:#14213D; --muted:#4A566E; --line:#D5DCE0; --accent:#2446E8; --accent-ink:#FFFFFF; --road:#1B2740; --stripe:#E9EEF5;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1424; --surface:#151E33; --ink:#EAF0FF; --muted:#A3AFC8; --line:#27324D; --accent:#7F98FF; --accent-ink:#0D1424; --road:#070C18; --stripe:#C9D4EE;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1424; --surface:#151E33; --ink:#EAF0FF; --muted:#A3AFC8; --line:#27324D; --accent:#7F98FF; --accent-ink:#0D1424; --road:#070C18; --stripe:#C9D4EE;
+  color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:18px;overflow-x:auto;font-size:15px}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0 56px}
+.hero h1{font-size:clamp(44px,8vw,84px);font-weight:800;letter-spacing:-.025em}
+.hero p.lead{font-size:20px;max-width:30em;color:var(--muted);margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.alt{color:var(--accent)}
+.scene{width:100%;height:auto;border-radius:14px;display:block}
+section{padding:52px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(28px,4vw,38px);margin-bottom:22px}
+.about{max-width:38em}
+.about p{margin:0 0 14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 36px;margin:0}
+.skills div{padding:12px 0;border-bottom:1px solid var(--line)}
+.skills dt{font-weight:600}
+.skills dd{margin:2px 0 0;color:var(--muted)}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;margin-bottom:20px}
+.proj.big{border-left:6px solid var(--accent)}
+.proj h3{font-size:24px;margin-bottom:6px}
+.status{display:inline-block;font-size:14px;font-weight:600;color:var(--accent);margin-bottom:10px}
+.proj .sub{font-style:italic;color:var(--muted);margin:0 0 12px}
+.proj ul{margin:0 0 14px;padding-left:20px}
+.proj li{margin-bottom:5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{margin:0;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px;color:var(--muted)}
+.research{max-width:40em}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:760px}
+.edu b{display:block;font-size:19px}
+.contact p{margin:0 0 20px;max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:600}
+footer{padding:28px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+.theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 11px;font:inherit;font-size:14px;cursor:pointer}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .scene{order:-1}
+  body{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">Manik Mane</a>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch between light and dark">Theme</button>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Manik Mane</h1>
+      <p class="lead">Computer Science student in Bengaluru who builds with Python, Flask and computer vision. Currently working on a road safety platform for pedestrians.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn alt" href="mailto:manikmane008@gmail.com">Email me</a>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 440 340" role="img" aria-label="Illustration of a road crossing with a pedestrian marked by a detection box">
+      <rect width="440" height="340" fill="var(--road)"/>
+      <g fill="var(--stripe)" opacity=".9">
+        <rect x="40" y="250" width="360" height="14" rx="2"/><rect x="40" y="276" width="360" height="14" rx="2"/><rect x="40" y="302" width="360" height="14" rx="2"/>
+        <rect x="0" y="60" width="440" height="3" opacity=".35"/>
+      </g>
+      <g fill="none" stroke="var(--stripe)" stroke-width="3" stroke-linecap="round" opacity=".9">
+        <circle cx="220" cy="128" r="12" fill="var(--stripe)"/>
+        <path d="M220 142v52M220 154l-22 22M220 154l22 20M220 194l-16 40M220 194l18 40"/>
+      </g>
+      <rect x="170" y="100" width="100" height="148" fill="none" stroke="var(--accent)" stroke-width="3" rx="3"/>
+      <rect x="170" y="78" width="74" height="22" fill="var(--accent)" rx="2"/>
+      <text x="178" y="94" font-family="Instrument Sans,system-ui,sans-serif" font-size="14" font-weight="600" fill="var(--accent-ink)">person</text>
+    </svg>
+  </div>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <div class="about">
+    <p>I’m doing my B.E. in Computer Science and Engineering at HKBK College of Engineering and I graduate in 2027.</p>
+    <p>Most of my work is in Python. I’ve used it for a Flask backend, for image processing with OpenCV and YOLO, and for a deep learning model that classifies coffee leaf diseases. I also know Java, C and SQL, and I enjoy working on data structures.</p>
+    <p>I’m looking for internships and entry-level roles in software development, backend or AI/ML.</p>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Languages</dt><dd>Python, Java, C</dd></div>
+    <div><dt>Core</dt><dd>Data Structures, Problem Solving</dd></div>
+    <div><dt>Machine learning</dt><dd>Machine Learning, Deep Learning, YOLO, OpenCV</dd></div>
+    <div><dt>Back end</dt><dd>Flask</dd></div>
+    <div><dt>Databases</dt><dd>SQL, MySQL</dd></div>
+    <div><dt>Web</dt><dd>HTML, CSS</dd></div>
+    <div><dt>Tools</dt><dd>Git, GitHub, Visual Studio Code</dd></div>
+  </dl>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <article class="proj big">
+    <h3>SafePath AI</h3>
+    <span class="status">Team major project, in progress</span>
+    <p class="sub">AI-Powered Climate-Resilient Road Safety and Intelligent Mobility Platform for Safe Pedestrian Navigation in Smart Cities</p>
+    <ul>
+      <li>A platform meant to make roads safer and easier to use for pedestrians in smart cities.</li>
+      <li>Built with Python and a Flask backend, with OpenCV for computer vision and image processing.</li>
+      <li>ESP32/ESP8266 hardware integration is in progress.</li>
+    </ul>
+    <ul class="tags"><li>Python</li><li>Flask</li><li>OpenCV</li><li>ESP32 / ESP8266</li></ul>
+  </article>
+  <article class="proj">
+    <h3>Coffee Disease Detection Using Deep Learning</h3>
+    <span class="status">Mini-project, completed</span>
+    <ul>
+      <li>Classifies coffee leaf images to identify possible plant diseases.</li>
+      <li>Explores how AI can help farmers spot disease early.</li>
+    </ul>
+    <ul class="tags"><li>Python</li><li>Deep Learning</li><li>Image classification</li></ul>
+  </article>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <h2>Research</h2>
+  <div class="research">
+    <p><i>AI-Powered Climate-Resilient Road Safety and Intelligent Mobility Platform for Safe Pedestrian Navigation in Smart Cities.</i> Written alongside the SafePath AI project and linked to the NMITCON IEEE conference.</p>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <p><b>B.E., Computer Science and Engineering</b>HKBK College of Engineering<br>Expected 2027</p>
+    <p><b>School</b>Class XII: 84%<br>Class X: 89%</p>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>I’m open to internships and entry-level roles. The quickest way to reach me is email.</p>
+  <div class="links">
+    <a href="mailto:manikmane008@gmail.com">manikmane008@gmail.com</a>
+    <a href="tel:+916361156965">+91 6361156965</a>
+    <a href="https://linkedin.com/in/manik-mane-12a11b289" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/Pattedar" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Manik Mane, Bengaluru, Karnataka, India</div></footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('theme'),root=document.documentElement;
+  btn.addEventListener('click',function(){
+    var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
